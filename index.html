@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GYM Tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><title>GYM // Tracker v3</title>
+<style>
+:root{--bg:#060a11;--p:#0d1520;--p2:#111c2a;--line:#203047;--txt:#f6f8fb;--muted:#8492a5;--b:#3d8bfd;--g:#32d583;--r:#ff6879}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#15345a,#060a11 48%);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}.app{width:min(440px,100%);margin:auto;min-height:100vh;padding:20px 17px 98px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}.logo{font-size:14px;font-weight:900;letter-spacing:2.4px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 15px #3d8bfd;margin-right:7px}
+.screen{display:none}.screen.active{display:block}h1{font-size:31px;line-height:1.04;margin:0 0 7px}.sub{font-size:13px;color:var(--muted)}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:900;color:#73b1ff;text-transform:uppercase}.card{background:linear-gradient(145deg,#111d2b,#0b131e);border:1px solid var(--line);border-radius:19px;padding:16px;margin-top:13px}.hero{background:linear-gradient(135deg,#102e54,#0c1828);border-color:#27517d}.hero h2{margin:7px 0;font-size:23px}.hero p{margin:0;color:#a1afc1;font-size:13px}.btn{width:100%;border:0;border-radius:13px;background:var(--b);color:#fff;font-weight:900;padding:13px;margin-top:14px}.btn.secondary{background:#172536;border:1px solid #2a3d55}.btn.danger{background:#371921;color:#ff9daa;border:1px solid #63313b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat span{font-size:11px;color:var(--muted)}.stat b{font-size:25px;display:block;margin:5px 0}
+.section{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 9px}.section h3{margin:0;font-size:15px}.link{border:0;background:none;color:#68a9ff;font-weight:800}.row{display:flex;align-items:center;gap:11px}.icon{width:43px;height:43px;border-radius:12px;background:#17273b;display:grid;place-items:center;font-size:19px}.row strong{font-size:14px}.row p{margin:3px 0 0;color:var(--muted);font-size:11px}.tag{margin-left:auto;padding:6px 8px;border-radius:8px;background:#10243e;color:#91c0ff;font-size:10px;font-weight:800}
+.nav{position:fixed;z-index:5;left:50%;bottom:0;transform:translateX(-50%);width:min(440px,100%);height:75px;background:rgba(6,10,17,.95);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}.nav button{border:0;background:none;color:#6b7b90;font-size:9px;font-weight:800}.nav button.active{color:#67a8ff}.nav i{font-style:normal;font-size:20px;display:block;margin-bottom:3px}
+.back{border:0;background:none;color:#95a6bb;padding:0 0 14px}.worktop{display:flex;justify-content:space-between;align-items:end}.timer{font-size:27px;font-weight:900;font-variant-numeric:tabular-nums}.exercise-title{display:flex;align-items:center;justify-content:space-between}.small{border:1px solid #2b405a;background:#142235;color:#9fc8ff;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:900}.set{display:grid;grid-template-columns:26px 1fr 1fr 33px;gap:7px;align-items:center;margin-top:8px}.set span{font-size:10px;color:var(--muted)}input,select{width:100%;background:#08101a;color:#fff;border:1px solid #283a51;border-radius:9px;padding:10px;font-size:13px}.check{width:30px;height:30px;border-radius:8px;background:#101b29;color:transparent;border:1px solid #2b4058}.check.done{background:var(--g);border-color:var(--g);color:#041109}
+.pills{display:flex;gap:7px;overflow:auto;padding:2px 0}.pill{white-space:nowrap;border:1px solid #293c55;background:#101b29;color:#8fa1b6;border-radius:99px;padding:8px 11px;font-size:11px}.pill.on{background:#15365c;color:#a8d0ff;border-color:#2d68a4}.list{display:grid;gap:8px}.item{border:1px solid #203047;background:#0b1420;border-radius:12px;padding:12px}.item button{border:0;background:none;color:#ff8795;float:right}.form{display:grid;gap:9px}.chart{height:145px;display:flex;align-items:end;gap:8px;padding-top:15px}.bar{flex:1;min-height:8px;border-radius:6px 6px 2px 2px;background:linear-gradient(#4d99ff,#174a80)}.labels{display:flex;gap:8px;color:#63748b;font-size:9px}.labels span{flex:1;text-align:center}.goal{display:flex;justify-content:space-between;align-items:center}.progress{height:7px;border-radius:9px;background:#172334;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:var(--b)}.toast{position:fixed;z-index:20;left:50%;bottom:88px;transform:translate(-50%,20px);background:#172536;border:1px solid #315171;padding:10px 14px;border-radius:11px;font-size:12px;opacity:0;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<style>
+.restbar{position:sticky;top:8px;z-index:3;background:linear-gradient(135deg,#102b4b,#0d1928);border:1px solid #285681;border-radius:15px;padding:13px;margin:12px 0}.resttop{display:flex;justify-content:space-between;align-items:center}.resttime{font-size:25px;font-weight:900;font-variant-numeric:tabular-nums}.restbar .small{margin-left:5px}.recommend{margin-top:9px;padding:9px;border-radius:10px;background:#0b1c30;color:#9fc9ff;font-size:11px}.recommend strong{color:#dbeeff}.previous{font-size:10px;color:#7789a0;margin-top:4px}
+.setnote{font-size:10px;color:#6e829b;margin-top:4px}
+</style></head>
+<body><div class="app">
+<div class="top"><div class="logo"><span class="dot"></span>GYM // TRACKER</div><button class="link" onclick="show('profile')">●</button></div>
+
+<section id="home" class="screen active"><h1>Welkom terug.</h1><div class="sub">Train slim. Word sterker.</div>
+<div class="card hero"><div class="eyebrow">Vandaag</div><h2 id="homePlan">Push Day</h2><p id="homePlanInfo">5 oefeningen · ± 55 min</p><button class="btn" onclick="startWorkout(db.plans[0]?.id)">START WORKOUT →</button></div>
+<button class="btn secondary" onclick="show('plans')">📋 MIJN TRAININGSPLANNEN</button><div class="grid"><div class="card stat"><span>Streak</span><b id="streak">0 🔥</b><span>dagen</span></div><div class="card stat"><span>Deze week</span><b id="weekCount">0</b><span>workouts</span></div></div>
+<div class="section"><h3>Doelen</h3><button class="link" onclick="show('goals')">Beheer</button></div><div id="homeGoals"></div>
+<div class="section"><h3>Recent</h3><button class="link" onclick="show('history')">Alles</button></div><div id="recent"></div></section>
+
+<section id="workout" class="screen"><button class="back" onclick="show('home')">← Annuleren</button><div class="worktop"><div><div class="eyebrow">Actieve workout</div><h1 id="activeWorkoutTitle">Workout</h1></div><div class="timer" id="timer">00:00</div></div><div id="workoutExercises"></div><button class="btn" onclick="finishWorkout()">VOLTOOI & OPSLAAN</button></section>
+
+<section id="progress" class="screen"><h1>Progressie</h1><div class="sub">Volume, PR's en trends.</div>
+<div class="card"><div class="eyebrow">Volume · laatste 6 workouts</div><div class="chart" id="chart"></div><div class="labels" id="labels"></div></div>
+<div class="grid"><div class="card stat"><span>Workouts</span><b id="total">0</b><span>totaal</span></div><div class="card stat"><span>PR's</span><b id="prCount">0</b><span>oefeningen</span></div></div>
+<div class="section"><h3>Per oefening</h3><button class="link" onclick="show('exercises')">Database</button></div><div id="exerciseStats"></div></section>
+
+<section id="history" class="screen"><h1>Geschiedenis</h1><div class="sub">Alle opgeslagen trainingen.</div><div id="historyList"></div><button class="btn danger" onclick="clearData()">ALLE LOKALE DATA WISSEN</button></section>
+
+<section id="exercises" class="screen"><button class="back" onclick="show('progress')">← Terug</button><h1>Oefeningen</h1><div class="sub">Zoek, filter en voeg oefeningen toe.</div>
+<div class="card"><input id="exerciseSearch" placeholder="Zoek oefening..." oninput="renderExercises()"><div class="pills" style="margin-top:10px"><button class="pill on" onclick="setMuscle('Alle',this)">Alle</button><button class="pill" onclick="setMuscle('Borst',this)">Borst</button><button class="pill" onclick="setMuscle('Rug',this)">Rug</button><button class="pill" onclick="setMuscle('Benen',this)">Benen</button><button class="pill" onclick="setMuscle('Schouders',this)">Schouders</button><button class="pill" onclick="setMuscle('Armen',this)">Armen</button></div></div>
+<div class="card"><div class="form"><input id="newExercise" placeholder="Nieuwe oefening"><select id="newMuscle"><option>Borst</option><option>Rug</option><option>Benen</option><option>Schouders</option><option>Armen</option><option>Core</option></select><button class="btn" onclick="addExercise()">TOEVOEGEN</button></div></div><div class="card"><div class="list" id="exerciseList"></div></div></section>
+
+<section id="goals" class="screen"><button class="back" onclick="show('home')">← Terug</button><h1>Doelen</h1><div class="sub">Maak meetbare doelen.</div>
+<div class="card"><div class="form"><input id="goalName" placeholder="bv. Bench Press"><input id="goalTarget" type="number" placeholder="Doelgewicht in kg"><button class="btn" onclick="addGoal()">DOEL TOEVOEGEN</button></div></div><div id="goalList"></div></section>
+
+
+<section id="plans" class="screen">
+<button class="back" onclick="show('home')">← Terug</button>
+<h1>Mijn plannen</h1><div class="sub">Maak je eigen trainingen met precies de oefeningen, sets en reps die jij wilt.</div>
+<div class="card">
+  <div class="eyebrow">Nieuw plan</div>
+  <div class="form">
+    <input id="planName" placeholder="Naam van je plan, bv. Push Day">
+    <button class="btn" onclick="createPlan()">PLAN AANMAKEN</button>
+  </div>
+</div>
+<div id="planList"></div>
+</section>
+
+<section id="planEditor" class="screen">
+<button class="back" onclick="show('plans')">← Terug naar plannen</button>
+<div class="worktop"><div><div class="eyebrow">Plan bewerken</div><h1 id="editPlanTitle">Plan</h1></div></div>
+<div class="card">
+  <div class="eyebrow">Oefening toevoegen</div>
+  <div class="form">
+    <select id="planExerciseSelect"></select>
+    <div class="formrow">
+      <input id="planSets" type="number" min="1" value="3" placeholder="Sets">
+      <input id="planReps" type="number" min="1" value="8" placeholder="Reps">
+    </div>
+    <select id="planRest"><option value="60">Rust: 1:00</option><option value="90" selected>Rust: 1:30</option><option value="120">Rust: 2:00</option><option value="150">Rust: 2:30</option><option value="180">Rust: 3:00</option></select>
+    <button class="btn" onclick="addExerciseToPlan()">+ OEFENING TOEVOEGEN</button>
+  </div>
+</div>
+<div id="planExercises"></div>
+<button class="btn" onclick="savePlanAndReturn()">PLAN OPSLAAN</button>
+</section>
+<section id="profile" class="screen"><button class="back" onclick="show('home')">← Terug</button><h1>Profiel</h1><div class="sub">Lokale accountmodus · klaar voor cloud-sync.</div>
+<div class="card"><div class="form"><label>Naam</label><input id="profileName"><label>Gewicht (kg)</label><input id="bodyWeight" type="number"><label>Doel</label><input id="profileGoal"><button class="btn" onclick="saveProfile()">PROFIEL OPSLAAN</button></div></div>
+<div class="card"><div class="eyebrow">Cloud sync</div><p class="sub" style="margin:8px 0">Deze v3 bewaart alles lokaal. De datastructuur is voorbereid om later aan een echte account/database te koppelen.</p><button class="btn secondary" onclick="toast('Cloud-backend volgt in de volgende stap')">VERBIND CLOUD</button></div></section>
+
+</div><nav class="nav"><button class="active" onclick="nav(this,'home')"><i>⌂</i>Home</button><button onclick="nav(this,'workout')"><i>＋</i>Workout</button><button onclick="nav(this,'progress')"><i>↗</i>Progressie</button><button onclick="nav(this,'history')"><i>◷</i>Geschiedenis</button></nav><div class="toast" id="toast"></div>
+
+<script>
+const KEY='gymTrackerV3';
+const seed=[
+['Bench Press','Borst'],['Incline Dumbbell Press','Borst'],['Chest Fly','Borst'],['Shoulder Press','Schouders'],['Lateral Raise','Schouders'],['Triceps Pushdown','Armen'],['Biceps Curl','Armen'],['Lat Pulldown','Rug'],['Barbell Row','Rug'],['Seated Cable Row','Rug'],['Squat','Benen'],['Leg Press','Benen'],['Romanian Deadlift','Benen'],['Leg Curl','Benen'],['Calf Raise','Benen'],['Plank','Core']
+];
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{workouts:[],exercises:seed.map(x=>({name:x[0],muscle:x[1],custom:false})),goals:[],prs:{},profile:{name:'',weight:'',goal:''},plans:[],editingPlan:null,current:null};
+if(!db.plans) db.plans=[];
+db.plans.forEach(p=>p.exercises.forEach(e=>{if(!e.rest)e.rest=90;}));
+let muscle='Alle',timerInt=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),1900)}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');render();if(id==='workout')timer()}
+function nav(el,id){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));el.classList.add('active');show(id)}
+function getExerciseHistory(name){
+ let entries=[];
+ db.workouts.forEach(w=>w.exercises.forEach(e=>{
+   if(e.name===name) e.sets.forEach(s=>{if(s.done && Number(s.kg)>0) entries.push({kg:Number(s.kg),reps:Number(s.reps),date:w.date})})
+ }));
+ return entries.sort((a,b)=>new Date(b.date)-new Date(a.date));
+}
+function recommendedWeight(name, targetReps){
+ let h=getExerciseHistory(name);
+ if(!h.length)return 0;
+ let last=h[0], rec=last.kg;
+ // Simple progression: if last recorded reps met/exceeded target, suggest +2.5kg;
+ // otherwise keep the previous weight.
+ if(last.reps>=Number(targetReps||0)) rec=last.kg+2.5;
+ return rec;
+}
+function startWorkout(planId){
+ let plan=db.plans.find(p=>p.id===planId);
+ if(!plan) plan={id:'quick',name:'Push Day',exercises:[
+  {name:'Bench Press',sets:3,reps:8,rest:90},
+  {name:'Incline Dumbbell Press',sets:2,reps:10,rest:90}
+ ]};
+ db.current={start:Date.now(),planId:plan.id,name:plan.name,restEnd:0,restSeconds:0,restExercise:'',restSet:0,
+   exercises:plan.exercises.map(e=>{
+     let prev=getExerciseHistory(e.name)[0];
+     let rec=recommendedWeight(e.name,e.reps);
+     let base=rec||prev?.kg||0;
+     return {name:e.name,rest:Number(e.rest)||90,sets:Array.from({length:Math.max(1,Number(e.sets)||1)},()=>({kg:base,reps:Number(e.reps)||8,done:false,previousKg:prev?.kg||0,recommendedKg:rec||base}))}
+   })
+ };
+ save();show('workout')
+}
+function timer(){
+ if(timerInt||!db.current)return;
+ timerInt=setInterval(()=>{
+   if(!db.current)return;
+   let s=Math.floor((Date.now()-db.current.start)/1000);
+   document.getElementById('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+   if(db.current.restEnd){
+     let remain=Math.ceil((db.current.restEnd-Date.now())/1000);
+     let rt=document.getElementById('restTime');
+     if(rt)rt.textContent=fmtRest(remain);
+     if(remain<=0 && db.current.restEnd){
+       db.current.restEnd=0;db.current.restSeconds=0;save();renderWorkout();toast('Rust klaar · volgende set!')
+     }
+   }
+ },500)
+}
+function fmtRest(sec){sec=Math.max(0,Math.ceil(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function renderWorkout(){
+ if(!db.current)return;
+ document.getElementById('activeWorkoutTitle').textContent=db.current.name||'Workout';
+ let restHtml='';
+ if(db.current.restEnd&&db.current.restEnd>Date.now()){
+   let remain=Math.ceil((db.current.restEnd-Date.now())/1000);
+   restHtml=`<div class="restbar"><div class="resttop"><div><div class="eyebrow">Rusttimer</div><strong>Rust na set ${db.current.restSet}</strong></div><div class="resttime" id="restTime">${fmtRest(remain)}</div></div><div class="recommend">Volgende: <strong>${db.current.restExercise}</strong> · Gebruik het aanbevolen gewicht hieronder.</div><button class="btn secondary" onclick="skipRest()">RUST OVERSLAAN</button></div>`;
+ } else if(db.current.restEnd){
+   restHtml=`<div class="restbar"><div class="resttop"><div><div class="eyebrow">Rust klaar</div><strong>Volgende set</strong></div><div class="resttime">00:00</div></div><button class="btn" onclick="clearRest()">START SET</button></div>`;
+ }
+ let exhtml=db.current.exercises.map((e,ei)=>`<div class="card"><div class="exercise-title"><strong>${e.name}</strong><button class="small" onclick="addSet(${ei})">+ SET</button></div>${e.sets.map((s,si)=>`<div class="set"><span>${si+1}</span><div><input type="number" value="${s.kg}" onchange="changeSet(${ei},${si},'kg',this.value)"><div class="setnote">${s.previousKg?`Vorige: ${s.previousKg} kg`: 'Nog geen vorige gewicht'}</div></div><input type="number" value="${s.reps}" onchange="changeSet(${ei},${si},'reps',this.value)"><button class="check ${s.done?'done':''}" onclick="toggleSet(${ei},${si})">✓</button></div>${s.recommendedKg?`<div class="recommend"><strong>Aanbevolen:</strong> ${s.recommendedKg} kg · vorige training: ${s.previousKg||'—'} kg</div>`:''}`).join('')}</div>`).join('');
+ document.getElementById('workoutExercises').innerHTML=restHtml+exhtml;
+}
+function skipRest(){db.current.restEnd=Date.now();save();renderWorkout()}
+function clearRest(){db.current.restEnd=0;db.current.restSeconds=0;db.current.restExercise='';db.current.restSet=0;save();renderWorkout()}
+function changeSet(e,s,k,v){db.current.exercises[e].sets[s][k]=Number(v);save()}function toggleSet(e,s){
+ let set=db.current.exercises[e].sets[s];
+ set.done=!set.done;
+ if(set.done){
+   let ex=db.current.exercises[e];
+   let next=db.current.exercises[e].sets[s+1];
+   if(next){
+     db.current.restSeconds=Number(ex.rest)||90;
+     db.current.restEnd=Date.now()+db.current.restSeconds*1000;
+     db.current.restExercise=ex.name;
+     db.current.restSet=s+2;
+   } else {
+     db.current.restSeconds=0;db.current.restEnd=0;db.current.restExercise='';db.current.restSet=0;
+   }
+ }
+ save();renderWorkout()
+}function addSet(e){let a=db.current.exercises[e].sets,l=a[a.length-1]||{kg:0,reps:8};let ex=db.current.exercises[e];let rec=recommendedWeight(ex.name,l.reps);a.push({kg:rec||l.kg,reps:l.reps,done:false,previousKg:l.kg,recommendedKg:rec||l.kg});save();renderWorkout()}
+function finishWorkout(){let c=db.current;if(!c)return;let vol=c.exercises.reduce((a,e)=>a+e.sets.filter(s=>s.done).reduce((x,s)=>x+s.kg*s.reps,0),0);if(!vol){toast('Vink minstens één set af');return}let w={id:Date.now(),date:new Date().toISOString(),name:c.name||'Workout',duration:Math.max(1,Math.round((Date.now()-c.start)/60000)),volume,exercises:c.exercises};let n=0;w.exercises.forEach(e=>e.sets.forEach(s=>{if(s.done&&s.kg>(db.prs[e.name]||0)){db.prs[e.name]=s.kg;n++}}));db.workouts.unshift(w);db.current=null;save();clearInterval(timerInt);timerInt=null;toast(n?`${n} nieuwe PR${n>1?'s':''}!`:'Workout opgeslagen!');show('history')}
+function renderHome(){let since=new Date();since.setDate(since.getDate()-6);let ws=db.workouts.filter(w=>new Date(w.date)>=since);document.getElementById('weekCount').textContent=ws.length;let days=new Set(db.workouts.map(w=>w.date.slice(0,10)));let st=0,d=new Date();while(days.has(d.toISOString().slice(0,10))){st++;d.setDate(d.getDate()-1)}document.getElementById('streak').textContent=st+' 🔥';document.getElementById('recent').innerHTML=(db.workouts.slice(0,3).map(w=>`<div class="card"><div class="row"><div class="icon">🔥</div><div><strong>${w.name}</strong><p>${new Date(w.date).toLocaleDateString('nl-NL')} · ${w.duration} min</p></div><div class="tag">${Math.round(w.volume)} kg</div></div></div>`).join('')||'<div class="card"><div class="sub">Nog geen trainingen.</div></div>');document.getElementById('homeGoals').innerHTML=db.goals.slice(0,2).map(g=>goalHTML(g)).join('')||'<div class="card"><div class="sub">Voeg een doel toe om je voortgang te volgen.</div></div>'}
+function goalHTML(g){let cur=db.prs[g.exercise]||0,p=Math.min(100,Math.round(cur/g.target*100));return `<div class="card"><div class="goal"><strong>${g.exercise}</strong><span class="tag">${cur}/${g.target} kg</span></div><div class="progress"><i style="width:${p}%"></i></div><div class="sub" style="margin-top:7px">${p}% bereikt</div></div>`}
+function renderHistory(){document.getElementById('historyList').innerHTML=db.workouts.map(w=>`<div class="card"><div class="row"><div class="icon">🔥</div><div><strong>${w.name}</strong><p>${new Date(w.date).toLocaleDateString('nl-NL')} · ${w.duration} min</p></div><div class="tag">${Math.round(w.volume)} kg</div></div></div>`).join('')||'<div class="card"><div class="sub">Geschiedenis is leeg.</div></div>'}
+function renderProgress(){document.getElementById('total').textContent=db.workouts.length;document.getElementById('prCount').textContent=Object.keys(db.prs).length;let a=db.workouts.slice(0,6).reverse(),m=Math.max(...a.map(x=>x.volume),1);document.getElementById('chart').innerHTML=a.map(x=>`<div class="bar" style="height:${Math.max(8,x.volume/m*100)}%"></div>`).join('');document.getElementById('labels').innerHTML=a.map(x=>`<span>${new Date(x.date).getDate()}/${new Date(x.date).getMonth()+1}</span>`).join('');document.getElementById('exerciseStats').innerHTML=Object.entries(db.prs).map(([n,p])=>`<div class="card"><div class="row"><div class="icon">🏋️</div><div><strong>${n}</strong><p>Persoonlijk record</p></div><div class="tag">${p} kg</div></div></div>`).join('')||'<div class="card"><div class="sub">Nog geen PR-data.</div></div>'}
+function setMuscle(m,b){muscle=m;document.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderExercises()}
+function renderExercises(){let q=(document.getElementById('exerciseSearch')?.value||'').toLowerCase();let a=db.exercises.filter(e=>(muscle==='Alle'||e.muscle===muscle)&&e.name.toLowerCase().includes(q));document.getElementById('exerciseList').innerHTML=a.map(e=>`<div class="item"><strong>${e.name}</strong><div class="sub">${e.muscle}</div></div>`).join('')||'<div class="sub">Geen oefeningen gevonden.</div>'}
+function addExercise(){let n=document.getElementById('newExercise').value.trim(),m=document.getElementById('newMuscle').value;if(!n)return;if(db.exercises.some(e=>e.name.toLowerCase()===n.toLowerCase())){toast('Bestaat al');return}db.exercises.push({name:n,muscle:m,custom:true});save();document.getElementById('newExercise').value='';renderExercises();toast('Oefening toegevoegd')}
+function addGoal(){let e=document.getElementById('goalName').value.trim(),t=Number(document.getElementById('goalTarget').value);if(!e||!t)return;db.goals.push({exercise:e,target:t});save();document.getElementById('goalName').value='';document.getElementById('goalTarget').value='';toast('Doel toegevoegd');render()}
+function renderGoals(){document.getElementById('goalList').innerHTML=db.goals.map((g,i)=>`<div class="card"><div class="goal"><strong>${g.exercise}</strong><button class="link" onclick="db.goals.splice(${i},1);save();render()">Verwijder</button></div>${goalHTML(g)}</div>`).join('')||'<div class="card"><div class="sub">Nog geen doelen.</div></div>'}
+function saveProfile(){db.profile.name=document.getElementById('profileName').value;db.profile.weight=document.getElementById('bodyWeight').value;db.profile.goal=document.getElementById('profileGoal').value;save();toast('Profiel opgeslagen')}
+function renderProfile(){document.getElementById('profileName').value=db.profile.name||'';document.getElementById('bodyWeight').value=db.profile.weight||'';document.getElementById('profileGoal').value=db.profile.goal||''}
+function clearData(){if(confirm('Alles verwijderen?')){localStorage.removeItem(KEY);location.reload()}}
+
+function createPlan(){
+ let n=document.getElementById('planName').value.trim();
+ if(!n){toast('Geef je plan een naam');return}
+ let p={id:'p'+Date.now(),name:n,exercises:[]};
+ db.plans.push(p);save();document.getElementById('planName').value='';openPlanEditor(p.id)
+}
+function openPlanEditor(id){
+ db.editingPlan=id;save();show('planEditor')
+}
+function addExerciseToPlan(){
+ let p=db.plans.find(x=>x.id===db.editingPlan);if(!p)return;
+ let name=document.getElementById('planExerciseSelect').value;
+ let sets=Math.max(1,Number(document.getElementById('planSets').value)||1);
+ let reps=Math.max(1,Number(document.getElementById('planReps').value)||1);
+ let rest=Number(document.getElementById('planRest').value)||90; p.exercises.push({name,sets,reps,rest});save();renderPlanEditor();toast('Oefening toegevoegd')
+}
+function removePlanExercise(i){let p=db.plans.find(x=>x.id===db.editingPlan);p.exercises.splice(i,1);save();renderPlanEditor()}
+function updatePlanExercise(i,key,value){let p=db.plans.find(x=>x.id===db.editingPlan);p.exercises[i][key]=Math.max(1,Number(value)||1);save()}
+function deletePlan(id){if(confirm('Dit plan verwijderen?')){db.plans=db.plans.filter(p=>p.id!==id);save();render()}}
+function renderPlans(){
+ let el=document.getElementById('planList'); if(!el)return;
+ el.innerHTML=db.plans.map(p=>`<div class="card"><div class="row"><div class="icon">📋</div><div><strong>${p.name}</strong><p>${p.exercises.length} oefeningen</p></div></div><button class="btn" onclick="startWorkout('${p.id}')">START PLAN</button><button class="btn secondary" onclick="openPlanEditor('${p.id}')">BEWERKEN</button><button class="btn danger" onclick="deletePlan('${p.id}')">VERWIJDEREN</button></div>`).join('')||'<div class="card"><div class="sub">Nog geen eigen plannen. Maak hierboven je eerste plan.</div></div>'
+}
+function renderPlanEditor(){
+ let p=db.plans.find(x=>x.id===db.editingPlan);if(!p)return;
+ document.getElementById('editPlanTitle').textContent=p.name;
+ document.getElementById('planExerciseSelect').innerHTML=db.exercises.map(e=>`<option value="${e.name}">${e.name} · ${e.muscle}</option>`).join('');
+ document.getElementById('planExercises').innerHTML=p.exercises.map((e,i)=>`<div class="card"><div class="row"><div class="icon">🏋️</div><div style="flex:1"><strong>${e.name}</strong><p>Stel zelf sets en reps in</p></div><button class="link" onclick="removePlanExercise(${i})">×</button></div><div class="formrow" style="margin-top:10px"><input type="number" min="1" value="${e.sets}" onchange="updatePlanExercise(${i},'sets',this.value)" placeholder="Sets"><input type="number" min="1" value="${e.reps}" onchange="updatePlanExercise(${i},'reps',this.value)" placeholder="Reps"></div>
+<div class="formrow" style="margin-top:8px"><select onchange="updatePlanExercise(${i},'rest',this.value)"><option value="60" ${Number(e.rest||90)===60?'selected':''}>Rust 1:00</option><option value="90" ${Number(e.rest||90)===90?'selected':''}>Rust 1:30</option><option value="120" ${Number(e.rest||90)===120?'selected':''}>Rust 2:00</option><option value="150" ${Number(e.rest||90)===150?'selected':''}>Rust 2:30</option><option value="180" ${Number(e.rest||90)===180?'selected':''}>Rust 3:00</option></select><div class="setnote">Rust wordt automatisch gestart na elke afgevinkte set.</div></div></div>`).join('')||'<div class="card"><div class="sub">Voeg hierboven oefeningen toe.</div></div>'
+}
+function savePlanAndReturn(){save();toast('Plan opgeslagen');show('plans')}
+function render(){renderHome();renderHistory();renderProgress();renderExercises();renderGoals();renderProfile();renderPlans();renderPlanEditor();renderWorkout()}
+render();
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script></body></html>
