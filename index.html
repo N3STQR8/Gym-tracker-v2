@@ -26,7 +26,7 @@
 <div class="top"><div class="logo"><span class="dot"></span>GYM // TRACKER</div><button class="link" onclick="show('profile')">●</button></div>
 
 <section id="home" class="screen active"><h1>Welkom terug.</h1><div class="sub">Train slim. Word sterker.</div>
-<div class="card hero"><div class="eyebrow">Vandaag</div><h2 id="homePlan">Push Day</h2><p id="homePlanInfo">5 oefeningen · ± 55 min</p><button class="btn" onclick="startWorkout(db.plans[0]?.id)">START WORKOUT →</button></div>
+<button class="btn secondary" onclick="show('exercises')">➕ OEFENING TOEVOEGEN</button><div class="card hero"><div class="eyebrow">Vandaag</div><h2 id="homePlan">Push Day</h2><p id="homePlanInfo">5 oefeningen · ± 55 min</p><button class="btn" onclick="startWorkout(db.plans[0]?.id)">START WORKOUT →</button></div>
 <button class="btn secondary" onclick="show('plans')">📋 MIJN TRAININGSPLANNEN</button><div class="grid"><div class="card stat"><span>Streak</span><b id="streak">0 🔥</b><span>dagen</span></div><div class="card stat"><span>Deze week</span><b id="weekCount">0</b><span>workouts</span></div></div>
 <div class="section"><h3>Doelen</h3><button class="link" onclick="show('goals')">Beheer</button></div><div id="homeGoals"></div>
 <div class="section"><h3>Recent</h3><button class="link" onclick="show('history')">Alles</button></div><div id="recent"></div></section>
@@ -40,9 +40,14 @@
 
 <section id="history" class="screen"><h1>Geschiedenis</h1><div class="sub">Alle opgeslagen trainingen.</div><div id="historyList"></div><button class="btn danger" onclick="clearData()">ALLE LOKALE DATA WISSEN</button></section>
 
-<section id="exercises" class="screen"><button class="back" onclick="show('progress')">← Terug</button><h1>Oefeningen</h1><div class="sub">Zoek, filter en voeg oefeningen toe.</div>
-<div class="card"><input id="exerciseSearch" placeholder="Zoek oefening..." oninput="renderExercises()"><div class="pills" style="margin-top:10px"><button class="pill on" onclick="setMuscle('Alle',this)">Alle</button><button class="pill" onclick="setMuscle('Borst',this)">Borst</button><button class="pill" onclick="setMuscle('Rug',this)">Rug</button><button class="pill" onclick="setMuscle('Benen',this)">Benen</button><button class="pill" onclick="setMuscle('Schouders',this)">Schouders</button><button class="pill" onclick="setMuscle('Armen',this)">Armen</button></div></div>
-<div class="card"><div class="form"><input id="newExercise" placeholder="Nieuwe oefening"><select id="newMuscle"><option>Borst</option><option>Rug</option><option>Benen</option><option>Schouders</option><option>Armen</option><option>Core</option></select><button class="btn" onclick="addExercise()">TOEVOEGEN</button></div></div><div class="card"><div class="list" id="exerciseList"></div></div></section>
+<section id="exercises" class="screen"><button class="back" onclick="show('home')">← Terug</button>
+<h1>Oefeningenlijst</h1><div class="sub">Voeg zelf oefeningen toe. Ze komen daarna automatisch in je trainingsplannen.</div>
+<div class="card"><div class="eyebrow">Nieuwe oefening</div><div class="form">
+<input id="newExercise" placeholder="Naam, bv. Cable Chest Press">
+<select id="newMuscle"><option>Borst</option><option>Rug</option><option>Benen</option><option>Schouders</option><option>Armen</option><option>Core</option></select>
+<button class="btn" onclick="addExercise()">➕ OEFENING OPSLAAN</button></div></div>
+<div class="card"><input id="exerciseSearch" placeholder="Zoek oefening..." oninput="renderExercises()"></div>
+<div class="card"><div class="eyebrow">Alle oefeningen</div><div class="sub" id="exerciseCount"></div><div class="list" id="exerciseList"></div></div></section>
 
 <section id="goals" class="screen"><button class="back" onclick="show('home')">← Terug</button><h1>Doelen</h1><div class="sub">Maak meetbare doelen.</div>
 <div class="card"><div class="form"><input id="goalName" placeholder="bv. Bench Press"><input id="goalTarget" type="number" placeholder="Doelgewicht in kg"><button class="btn" onclick="addGoal()">DOEL TOEVOEGEN</button></div></div><div id="goalList"></div></section>
@@ -185,8 +190,22 @@ function goalHTML(g){let cur=db.prs[g.exercise]||0,p=Math.min(100,Math.round(cur
 function renderHistory(){document.getElementById('historyList').innerHTML=db.workouts.map(w=>`<div class="card"><div class="row"><div class="icon">🔥</div><div><strong>${w.name}</strong><p>${new Date(w.date).toLocaleDateString('nl-NL')} · ${w.duration} min</p></div><div class="tag">${Math.round(w.volume)} kg</div></div></div>`).join('')||'<div class="card"><div class="sub">Geschiedenis is leeg.</div></div>'}
 function renderProgress(){document.getElementById('total').textContent=db.workouts.length;document.getElementById('prCount').textContent=Object.keys(db.prs).length;let a=db.workouts.slice(0,6).reverse(),m=Math.max(...a.map(x=>x.volume),1);document.getElementById('chart').innerHTML=a.map(x=>`<div class="bar" style="height:${Math.max(8,x.volume/m*100)}%"></div>`).join('');document.getElementById('labels').innerHTML=a.map(x=>`<span>${new Date(x.date).getDate()}/${new Date(x.date).getMonth()+1}</span>`).join('');document.getElementById('exerciseStats').innerHTML=Object.entries(db.prs).map(([n,p])=>`<div class="card"><div class="row"><div class="icon">🏋️</div><div><strong>${n}</strong><p>Persoonlijk record</p></div><div class="tag">${p} kg</div></div></div>`).join('')||'<div class="card"><div class="sub">Nog geen PR-data.</div></div>'}
 function setMuscle(m,b){muscle=m;document.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderExercises()}
-function renderExercises(){let q=(document.getElementById('exerciseSearch')?.value||'').toLowerCase();let a=db.exercises.filter(e=>(muscle==='Alle'||e.muscle===muscle)&&e.name.toLowerCase().includes(q));document.getElementById('exerciseList').innerHTML=a.map(e=>`<div class="item"><strong>${e.name}</strong><div class="sub">${e.muscle}</div></div>`).join('')||'<div class="sub">Geen oefeningen gevonden.</div>'}
-function addExercise(){let n=document.getElementById('newExercise').value.trim(),m=document.getElementById('newMuscle').value;if(!n)return;if(db.exercises.some(e=>e.name.toLowerCase()===n.toLowerCase())){toast('Bestaat al');return}db.exercises.push({name:n,muscle:m,custom:true});save();document.getElementById('newExercise').value='';renderExercises();toast('Oefening toegevoegd')}
+function renderExercises(){
+ let q=(document.getElementById('exerciseSearch')?.value||'').toLowerCase();
+ let a=db.exercises.filter(e=>e.name.toLowerCase().includes(q));
+ let count=document.getElementById('exerciseCount'); if(count) count.textContent=`${a.length} zichtbaar · ${db.exercises.length} totaal`;
+ let list=document.getElementById('exerciseList');
+ if(list) list.innerHTML=a.map(e=>`<div class="item"><strong>${e.name}</strong><div class="sub">${e.muscle}${e.custom?' · Eigen oefening':''}</div></div>`).join('')||'<div class="sub">Geen oefeningen.</div>';
+}
+function addExercise(){
+ let n=document.getElementById('newExercise').value.trim(),m=document.getElementById('newMuscle').value;
+ if(!n){toast('Vul een naam in');return}
+ if(db.exercises.some(e=>e.name.toLowerCase()===n.toLowerCase())){toast('Oefening bestaat al');return}
+ db.exercises.push({name:n,muscle:m,custom:true}); save();
+ document.getElementById('newExercise').value=''; renderExercises();
+ if(typeof renderPlanEditor==='function') renderPlanEditor();
+ toast('Oefening toegevoegd aan de lijst');
+}
 function addGoal(){let e=document.getElementById('goalName').value.trim(),t=Number(document.getElementById('goalTarget').value);if(!e||!t)return;db.goals.push({exercise:e,target:t});save();document.getElementById('goalName').value='';document.getElementById('goalTarget').value='';toast('Doel toegevoegd');render()}
 function renderGoals(){document.getElementById('goalList').innerHTML=db.goals.map((g,i)=>`<div class="card"><div class="goal"><strong>${g.exercise}</strong><button class="link" onclick="db.goals.splice(${i},1);save();render()">Verwijder</button></div>${goalHTML(g)}</div>`).join('')||'<div class="card"><div class="sub">Nog geen doelen.</div></div>'}
 function saveProfile(){db.profile.name=document.getElementById('profileName').value;db.profile.weight=document.getElementById('bodyWeight').value;db.profile.goal=document.getElementById('profileGoal').value;save();toast('Profiel opgeslagen')}
